@@ -1,0 +1,84 @@
+{
+  "clauses": [
+    {
+      "excerpt": "with equality",
+      "id": "counts",
+      "lean_fragment": "count40 (plane40 p) = count40 (pointed40 p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "only when the points of $S$ are in convex position.",
+      "id": "convex",
+      "lean_fragment": "∀ i, ∃ u v : ℝ, ∀ j, j ≠ i →\n        u * (p j).1 + v * (p j).2 < u * (p i).1 + v * (p i).2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2e0a551572832952fc4b09c04ea7c449c76edc6",
+  "reading": {
+    "en": {
+      "contribution": "The equality implication tests the rigidity of the numerical comparison. A weak inequality alone cannot settle it.",
+      "credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001.",
+      "motivation": "A convex polygon has matching counts because all its vertices are extreme. Could an interior point leave them equal?",
+      "statement": "If a finite planar point set in general position has equally many pointed pseudotriangulations and triangulations, must every point be a vertex of its convex hull?",
+      "title": "Equality of pointed pseudotriangulation and triangulation counts"
+    },
+    "zh": {
+      "contribution": "等号条件刻画数量比较的刚性。单凭非严格不等式不能确定这一条件。",
+      "credit": "Dana Randall、Günter Rote、Francisco Santos 和 Jack Snoeyink 研究了这两类剖分的计数。Snoeyink 于 2001 年在加拿大计算几何会议上提出比较问题。",
+      "motivation": "凸多边形的所有顶点都是极点，两种计数因此相等。含内部点的点集也可能使两种计数相等吗？",
+      "statement": "一般位置的有限平面点集若有同样多的尖伪三角剖分和三角剖分，是否每个点都必为凸包顶点？",
+      "title": "两种剖分数量相等时的凸位置猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-183430-4925-EqualityOfPointedAndOrdinaryTriangulationCounts",
+  "review_scope": {
+    "boundary_cases": "With fewer than three vertices both maximal graphs are unique and all the points are extreme. For a convex polygon every noncrossing graph is pointed. Any point inside the hull prevents the whole configuration from being in convex position.",
+    "correspondence": {
+      "conclusion": "Equality of counts implies each vertex uniquely maximizes a linear functional, exactly the convex-position condition.",
+      "correspondence": "Maximal plane graphs triangulate the original point set. Maximal plane graphs with all vertices pointed are exactly the minimum-edge pseudotriangulations by the cited characterization. Each geometric edge set gives one graph in a fixed indexing.",
+      "definitions": "The sign of the planar determinant tests which side of a segment line a point lies on. Opposite signs on both lines characterize proper crossings. Requiring all neighbors strictly on one side of some line through a vertex is precisely pointedness there.",
+      "hypotheses": "The originating paper explicitly assumes no three points lie on a common line. Injectivity and nonzero determinants impose that convention. No additional vertices enter either graph.",
+      "reviewer": "site-review-AKQohQRrgrmoZYA6-uTL16XMlIREFWAkrmA_0f1oGeQ",
+      "scope": "Only the equality implication is extracted here. The numerical inequality is the separate first point.",
+      "source_statement": "If a finite planar point set in general position has equally many pointed pseudotriangulations and triangulations, must every point be a vertex of its convex hull?"
+    },
+    "dependencies": "Use the equivalence of minimum-edge pseudotriangulations and maximal pointed plane graphs in Rote, Santos and Streinu, Theorems 2.5 through 2.7. Finite convex hull vertices are uniquely exposed by linear functionals.",
+    "domains": "Each finite configuration is indexed once by an injective map to real coordinate pairs. Graphs are symmetric irreflexive relations on these fixed indices. The possible relations form a finite set, so Nat.card counts geometric edge sets without a quotient or any label factor.",
+    "nonvacuity": "Any noncollinear three points admit the triangle as their unique maximal graph for both counts. An interior point can occur, for instance at the centroid of a triangle.",
+    "preparer": "site-publication-e2e0a551572832952fc4b09c04ea7c449c76edc6",
+    "reviewer": "site-review-AKQohQRrgrmoZYA6-uTL16XMlIREFWAkrmA_0f1oGeQ",
+    "source_sha256": "9362ea8d9691144cfa0a9bebdb25b36db378177f564af932462aa3450ad0a093",
+    "target_digest": "bd4d849e707731afdd72fb4912bf3ce726339c5f40e776cc066510a2c3fc2b2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dana Randall",
+      "Günter Rote",
+      "Francisco Santos",
+      "Jack Snoeyink"
+    ],
+    "locator": "Problem 40, Status and Conjectures, equality condition",
+    "path": "README.md",
+    "prior_credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001.",
+    "revision": "e2e0a551572832952fc4b09c04ea7c449c76edc6",
+    "sha256": "9362ea8d9691144cfa0a9bebdb25b36db378177f564af932462aa3450ad0a093"
+  },
+  "source_digest": "9362ea8d9691144cfa0a9bebdb25b36db378177f564af932462aa3450ad0a093",
+  "sources": {
+    "README.md": {
+      "sha256": "9362ea8d9691144cfa0a9bebdb25b36db378177f564af932462aa3450ad0a093"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\nabbrev Planar40 := ℝ × ℝ\n\ndef det40 (a b c : Planar40) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef general40 {n : ℕ} (p : Fin n → Planar40) : Prop :=\n  Function.Injective p ∧ ∀ i j k, i ≠ j → j ≠ k → k ≠ i →\n    det40 (p i) (p j) (p k) ≠ 0\n\nabbrev Graph40 (n : ℕ) := Fin n → Fin n → Prop\n\ndef plane40 {n : ℕ} (p : Fin n → Planar40) (e : Graph40 n) : Prop :=\n  (∀ i, ¬ e i i) ∧ (∀ i j, e i j → e j i) ∧\n  ∀ i j k l, e i j → e k l →\n    ¬ (det40 (p i) (p j) (p k) * det40 (p i) (p j) (p l) < 0 ∧\n       det40 (p k) (p l) (p i) * det40 (p k) (p l) (p j) < 0)\n\ndef pointed40 {n : ℕ} (p : Fin n → Planar40) (e : Graph40 n) : Prop :=\n  plane40 p e ∧ ∀ i, ∃ u v : ℝ, ∀ j, e i j →\n    u * (p j).1 + v * (p j).2 < u * (p i).1 + v * (p i).2\n\ndef maximal40 {n : ℕ} (r : Graph40 n → Prop) (e : Graph40 n) : Prop :=\n  r e ∧ ∀ f, r f → (∀ i j, e i j → f i j) → f = e\n\nnoncomputable def count40 {n : ℕ} (r : Graph40 n → Prop) : ℕ :=\n  Nat.card {e : Graph40 n // maximal40 r e}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Fin n → Planar40), general40 p →\n    count40 (plane40 p) = count40 (pointed40 p) →\n      ∀ i, ∃ u v : ℝ, ∀ j, j ≠ i →\n        u * (p j).1 + v * (p j).2 < u * (p i).1 + v * (p i).2\n",
+    "state": "preparing",
+    "target_digest": "bd4d849e707731afdd72fb4912bf3ce726339c5f40e776cc066510a2c3fc2b2a"
+  },
+  "target_id": "proposition"
+}
