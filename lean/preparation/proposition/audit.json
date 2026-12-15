@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "counts",
+      "conclusion": "The premise is equality of the two cardinalities over the very same fixed point set.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The Status and Conjectures sentence says equality forces convex position. Its exact Lean conclusion gives a supporting linear functional uniquely maximized at each chosen point. For a finite set that is equivalent to every point being a convex hull vertex. The condition concerns equality between the two counts for one configuration. https://raw.githubusercontent.com/edemaine/topp/f351b28cdf824f3863ab526ae230303789cee27f/Problems/P.000040",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "convex",
+      "conclusion": "Each original point is exposed by a supporting functional that is strictly larger there than on the other points.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The Status and Conjectures sentence says equality forces convex position. Its exact Lean conclusion gives a supporting linear functional uniquely maximized at each chosen point. For a finite set that is equivalent to every point being a convex hull vertex. The condition concerns equality between the two counts for one configuration. https://raw.githubusercontent.com/edemaine/topp/f351b28cdf824f3863ab526ae230303789cee27f/Problems/P.000040",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4f1898a6585eca7099f442b1fc1e2a7894bd80626195d7335766c36b46b2cad",
+  "repository": "lean4human/L4H-20261215-183430-4925-EqualityOfPointedAndOrdinaryTriangulationCounts",
+  "reviewer_operation": "site-review-AKQohQRrgrmoZYA6-uTL16XMlIREFWAkrmA_0f1oGeQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Status and Conjectures sentence says equality forces convex position. Its exact Lean conclusion gives a supporting linear functional uniquely maximized at each chosen point. For a finite set that is equivalent to every point being a convex hull vertex. The condition concerns equality between the two counts for one configuration. https://raw.githubusercontent.com/edemaine/topp/f351b28cdf824f3863ab526ae230303789cee27f/Problems/P.000040",
+  "source_digest": "9362ea8d9691144cfa0a9bebdb25b36db378177f564af932462aa3450ad0a093",
+  "target_id": "proposition"
+}
