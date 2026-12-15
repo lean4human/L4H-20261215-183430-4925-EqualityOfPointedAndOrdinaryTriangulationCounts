@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-183430-4925-EqualityOfPointedAndOrdinaryTriangulationCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bd4d849e707731afdd72fb4912bf3ce726339c5f40e776cc066510a2c3fc2b2a",
+      "source": {
+        "revision": "e2e0a551572832952fc4b09c04ea7c449c76edc6",
+        "path": "README.md",
+        "sha256": "9362ea8d9691144cfa0a9bebdb25b36db378177f564af932462aa3450ad0a093",
+        "authors": [
+          "Dana Randall",
+          "Günter Rote",
+          "Francisco Santos",
+          "Jack Snoeyink"
+        ],
+        "locator": "Problem 40, Status and Conjectures, equality condition",
+        "prior_credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001."
+      },
+      "reading": {
+        "en": {
+          "statement": "If a finite planar point set in general position has equally many pointed pseudotriangulations and triangulations, must every point be a vertex of its convex hull?",
+          "title": "Equality of pointed pseudotriangulation and triangulation counts",
+          "value": "The equality implication tests the rigidity of the numerical comparison. A weak inequality alone cannot settle it."
+        },
+        "zh": {
+          "statement": "一般位置的有限平面点集若有同样多的尖伪三角剖分和三角剖分，是否每个点都必为凸包顶点？",
+          "title": "两种剖分数量相等时的凸位置猜想",
+          "value": "等号条件刻画数量比较的刚性。单凭非严格不等式不能确定这一条件。"
+        }
+      }
+    }
+  }
 }
