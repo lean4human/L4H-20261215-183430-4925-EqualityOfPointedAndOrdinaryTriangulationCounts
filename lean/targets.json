@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bd4d849e707731afdd72fb4912bf3ce726339c5f40e776cc066510a2c3fc2b2a",
-      "source": {
-        "revision": "e2e0a551572832952fc4b09c04ea7c449c76edc6",
-        "path": "README.md",
-        "sha256": "9362ea8d9691144cfa0a9bebdb25b36db378177f564af932462aa3450ad0a093",
-        "authors": [
-          "Dana Randall",
-          "Günter Rote",
-          "Francisco Santos",
-          "Jack Snoeyink"
-        ],
-        "locator": "Problem 40, Status and Conjectures, equality condition",
-        "prior_credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001."
-      },
       "reading": {
         "en": {
           "statement": "If a finite planar point set in general position has equally many pointed pseudotriangulations and triangulations, must every point be a vertex of its convex hull?",
@@ -38,7 +23,46 @@
           "title": "两种剖分数量相等时的凸位置猜想",
           "value": "等号条件刻画数量比较的刚性。单凭非严格不等式不能确定这一条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "With fewer than three vertices both maximal graphs are unique and all the points are extreme. For a convex polygon every noncrossing graph is pointed. Any point inside the hull prevents the whole configuration from being in convex position.",
+        "correspondence": {
+          "conclusion": "Equality of counts implies each vertex uniquely maximizes a linear functional, exactly the convex-position condition.",
+          "correspondence": "Maximal plane graphs triangulate the original point set. Maximal plane graphs with all vertices pointed are exactly the minimum-edge pseudotriangulations by the cited characterization. Each geometric edge set gives one graph in a fixed indexing.",
+          "definitions": "The sign of the planar determinant tests which side of a segment line a point lies on. Opposite signs on both lines characterize proper crossings. Requiring all neighbors strictly on one side of some line through a vertex is precisely pointedness there.",
+          "hypotheses": "The originating paper explicitly assumes no three points lie on a common line. Injectivity and nonzero determinants impose that convention. No additional vertices enter either graph.",
+          "reviewer": "site-review-AKQohQRrgrmoZYA6-uTL16XMlIREFWAkrmA_0f1oGeQ",
+          "scope": "Only the equality implication is extracted here. The numerical inequality is the separate first point.",
+          "source_statement": "If a finite planar point set in general position has equally many pointed pseudotriangulations and triangulations, must every point be a vertex of its convex hull?"
+        },
+        "dependencies": "Use the equivalence of minimum-edge pseudotriangulations and maximal pointed plane graphs in Rote, Santos and Streinu, Theorems 2.5 through 2.7. Finite convex hull vertices are uniquely exposed by linear functionals.",
+        "domains": "Each finite configuration is indexed once by an injective map to real coordinate pairs. Graphs are symmetric irreflexive relations on these fixed indices. The possible relations form a finite set, so Nat.card counts geometric edge sets without a quotient or any label factor.",
+        "evidence": {
+          "audit_sha256": "d3cd62f0a01f7616317956ac517886a398a42d9a9eb4128c2e6a80461a9a7563",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4f1898a6585eca7099f442b1fc1e2a7894bd80626195d7335766c36b46b2cad"
+        },
+        "nonvacuity": "Any noncollinear three points admit the triangle as their unique maximal graph for both counts. An interior point can occur, for instance at the centroid of a triangle.",
+        "preparer": "site-publication-e2e0a551572832952fc4b09c04ea7c449c76edc6",
+        "reviewer": "site-review-AKQohQRrgrmoZYA6-uTL16XMlIREFWAkrmA_0f1oGeQ",
+        "source_sha256": "9362ea8d9691144cfa0a9bebdb25b36db378177f564af932462aa3450ad0a093",
+        "target_digest": "bd4d849e707731afdd72fb4912bf3ce726339c5f40e776cc066510a2c3fc2b2a"
+      },
+      "source": {
+        "authors": [
+          "Dana Randall",
+          "Günter Rote",
+          "Francisco Santos",
+          "Jack Snoeyink"
+        ],
+        "locator": "Problem 40, Status and Conjectures, equality condition",
+        "path": "README.md",
+        "prior_credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001.",
+        "revision": "e2e0a551572832952fc4b09c04ea7c449c76edc6",
+        "sha256": "9362ea8d9691144cfa0a9bebdb25b36db378177f564af932462aa3450ad0a093"
+      },
+      "state": "ready",
+      "target_digest": "bd4d849e707731afdd72fb4912bf3ce726339c5f40e776cc066510a2c3fc2b2a"
     }
   }
 }
